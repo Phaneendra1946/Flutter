@@ -1,0 +1,49 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(MaterialApp(home: MyApp(), debugShowCheckedModeBanner: false));
+
+class MyApp extends StatefulWidget {
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  String page = 'Home';
+  final data = {
+    'Home': 'Welcome Home!',
+    'About': 'About Us',
+    'Services': 'Our Services',
+    'Contact': 'Contact Us',
+    'Feedback': 'Send Feedback'
+  };
+
+  @override
+  Widget build(BuildContext c) {
+    var w = MediaQuery.of(c).size.width, small = w < 600;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Responsive UI'),
+        backgroundColor: Colors.teal,
+        actions: small
+            ? [PopupMenuButton(
+                onSelected: (v) => setState(() => page = v),
+                itemBuilder: (_) => data.keys.map((e) => PopupMenuItem(value: e, child: Text(e))).toList())]
+            : data.keys
+                .map((e) => TextButton(
+                    onPressed: () => setState(() => page = e),
+                    child: Text(e, style: TextStyle(color: Colors.white))))
+                .toList(),
+      ),
+      body: Center(
+        child: Container(
+          width: small ? double.infinity : w * 0.6,
+          margin: EdgeInsets.all(20),
+          padding: EdgeInsets.all(20),
+          color: Colors.teal.withOpacity(0.1),
+          child: Text(data[page]!, style: TextStyle(fontSize: 24)),
+        ),
+      ),
+    );
+  }
+}
+
